@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.gitignore
+README.md
+Dockerfile
+.dockerignore
+# package-lock.json (ignore if you want to speed up but usually keep)
+# package-lock.json
+

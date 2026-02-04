@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Endee Vector Database
+  endee:
+    image: endeeio/endee-server:latest
+    container_name: endee_server
+    ports:
+      - "8080:8080"
+    volumes:
+      - endee_data:/data
+    environment:
+      - NDD_AUTH_TOKEN=brainvault123
+    restart: always
+
+  # Backend (FastAPI)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: brainvault_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - backend_model_cache:/app/model_cache
+    environment:
+      - ENDEE_URL=http://endee:8080/api/v1
+      - NDD_AUTH_TOKEN=brainvault123
+    depends_on:
+      - endee
+
+  # Frontend (Static Nginx)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: brainvault_frontend
+    ports:
+      - "80:80"
+    volumes:
+      - frontend_build_cache:/app/dist
+    depends_on:
+      - backend
+
+volumes:
+  endee_data:
+  backend_model_cache:
+  frontend_build_cache:

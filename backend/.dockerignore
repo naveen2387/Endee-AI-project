@@ -1,0 +1,13 @@
+__pycache__
+venv
+.env
+.git
+.gitignore
+Dockerfile
+.dockerignore
+*.pyc
+*.pyo
+*.pyd
+.db
+model_cache/
+
